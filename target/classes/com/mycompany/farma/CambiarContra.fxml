@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane prefHeight="786.0" prefWidth="1515.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.farma.CambiarContraController">
+    <children>
+        <ImageView fitHeight="786.0" fitWidth="1519.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../../../img/azul.png" />
+            </image>
+        </ImageView>
+        <Pane layoutX="216.0" layoutY="112.0" prefHeight="554.0" prefWidth="1074.0" style="-fx-background-color: rgba(255, 255, 255, 0.6); -fx-background-radius: 20px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 5);;">
+            <children>
+                <Label layoutX="776.0" layoutY="25.0" style="-fx-font-size: 25px; -fx-font-family: &quot;Tahoma&quot;;" text="Recuperar Contraseña" textFill="#090979">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                </Label>
+                <Label layoutX="671.0" layoutY="94.0" style="-fx-font-size: 15px; -fx-font-family: &quot;Tahoma&quot;;" text="Ingresa la nueva Contraseña" />
+                <TextField fx:id="txtUsuario" layoutX="537.0" layoutY="242.0" styleClass="input-field" stylesheets="@login.css" />
+                <Button layoutX="656.0" layoutY="390.0" mnemonicParsing="false" onAction="#guardar" styleClass="login-button" stylesheets="@login.css" text="Confirmar" />
+                <ImageView fitHeight="510.0" fitWidth="582.0" layoutX="121.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../../../img/Farmacia-La-Flecha-Invertido.png" />
+                    </image>
+                </ImageView>
+                <TextField fx:id="txtCorreo" layoutX="782.0" layoutY="171.0" styleClass="input-field" stylesheets="@login.css" />
+                <TextField fx:id="txtNombre" layoutX="537.0" layoutY="171.0" styleClass="input-field" stylesheets="@login.css" />
+                <TextField fx:id="txtSucursal" layoutX="788.0" layoutY="242.0" styleClass="input-field" stylesheets="@login.css" />
+                <PasswordField fx:id="txtNuevaPass" layoutX="537.0" layoutY="319.0" styleClass="input-field" stylesheets="@login.css" />
+                <PasswordField fx:id="txtConfirmPass" layoutX="800.0" layoutY="319.0" styleClass="input-field" stylesheets="@login.css" />
+                <Label fx:id="lblMensaje" layoutX="656.0" layoutY="360.0" textFill="red" />
+                <Hyperlink layoutX="968.0" layoutY="495.0" onAction="#volverLogin" text="&lt;- Volver" textFill="#5c74d1">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                </Hyperlink>
+            </children>
+        </Pane>
+    </children>
+</Pane>

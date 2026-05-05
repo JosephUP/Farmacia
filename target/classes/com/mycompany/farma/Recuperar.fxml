@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane prefHeight="786.0" prefWidth="1515.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.farma.RecuperarController">
+   <children>
+      <ImageView fitHeight="786.0" fitWidth="1519.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../img/azul.png" />
+         </image>
+      </ImageView>
+      <Pane layoutX="216.0" layoutY="112.0" prefHeight="554.0" prefWidth="1074.0" style="-fx-background-color: rgba(255, 255, 255, 0.6); -fx-background-radius: 20px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 5);;">
+         <children>
+            <Label layoutX="770.0" layoutY="62.0" style="-fx-font-size: 25px; -fx-font-family: &quot;Tahoma&quot;;" text="Recuperar Contraseña" textFill="#090979">
+               <font>
+                  <Font size="10.0" />
+               </font></Label>
+            <Label layoutX="709.0" layoutY="173.0" style="-fx-font-size: 15px; -fx-font-family: &quot;Tahoma&quot;;" text="Ingresa  correo electronico " />
+            <TextField fx:id="txtDato" layoutX="688.0" layoutY="233.0" styleClass="input-field" stylesheets="@login.css" />
+            <Button layoutX="688.0" layoutY="308.0" mnemonicParsing="false" onAction="#verificarUsuario" styleClass="login-button" stylesheets="@login.css" text="Confirmar" />
+            <Hyperlink layoutX="963.0" layoutY="483.0" onAction="#volverLogin" text="&lt;- Volver" textFill="#5c74d1">
+               <font>
+                  <Font size="16.0" />
+               </font></Hyperlink>
+            <ImageView fitHeight="510.0" fitWidth="582.0" layoutX="121.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../img/Farmacia-La-Flecha-Invertido.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
+   </children>
+</Pane>

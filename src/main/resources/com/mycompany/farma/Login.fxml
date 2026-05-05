@@ -1,52 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.text.Font?>
 
-<HBox prefHeight="786.0" prefWidth="1519.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.farma.LoginController">
+<Pane prefHeight="786.0" prefWidth="1515.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.farma.LoginController">
+    <children>
+        <ImageView fitHeight="786.0" fitWidth="1519.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@../../../img/azul.png" />
+            </image>
+        </ImageView>
+        <Pane layoutX="216.0" layoutY="112.0" prefHeight="554.0" prefWidth="1074.0" style="-fx-background-color: rgba(255, 255, 255, 0.6); -fx-background-radius: 20px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 5);;">
+            <children>
+                <Label layoutX="64.0" layoutY="51.0" style="-fx-font-size: 25px; -fx-font-family: &quot;Tahoma&quot;;" text="Login" textFill="#090979" />
+                <Label layoutX="70.0" layoutY="107.0" style="-fx-font-size: 15px; -fx-font-family: &quot;Tahoma&quot;;" text="Comprometidos con el bienestar de la comunidad." />
+                <TextField fx:id="textUser" layoutX="138.0" layoutY="199.0" onAction="#eventAction" styleClass="input-field" stylesheets="@login.css" />
 
-   <children>
-      <Pane prefHeight="786.0" prefWidth="1521.0">
-         <children>
-            <Pane layoutX="317.0" layoutY="77.0" prefHeight="633.0" prefWidth="885.0" style="-fx-background-color: FFF8E7;">
-               <children>
-                  <Pane layoutX="538.0" prefHeight="633.0" prefWidth="347.0" style="-fx-background-color: #FFE033;">
-                     <children>
-                        <TextField fx:id="textUser" layoutX="54.0" layoutY="279.0" prefHeight="18.0" prefWidth="261.0" promptText="Usuario" stylesheets="@login.css" />
-                        <Button fx:id="btnSign" layoutX="121.0" layoutY="433.0" mnemonicParsing="false" onAction="#eventAction" styleClass="boton" stylesheets="@login.css" text="Ingresar">
-                           <font>
-                              <Font name="MT Extra" size="12.0" />
-                           </font>
-                        </Button>
-                        <PasswordField fx:id="textPass" layoutX="54.0" layoutY="328.0" prefHeight="28.0" prefWidth="261.0" promptText="Contraseña" stylesheets="@login.css" />
-                        <Label layoutX="91.0" layoutY="195.0" style="-fx-text-fill: #ffffff; -fx-font-family: Arial; -fx-font-weight: bold; -fx-font-size: 25;" text="Iniciar Sesión" textFill="#f7eded" />
-                     </children>
-                  </Pane>
-                  <ImageView fitHeight="233.0" fitWidth="241.0" layoutX="137.0" layoutY="339.0" opacity="0.12" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../../../../../../../Downloads/farmacia.png" />
-                     </image>
-                  </ImageView>
-                  <Label layoutX="56.0" layoutY="231.0" text="Welcome to the Farmacia database">
-                     <font>
-                        <Font name="Century Gothic Bold" size="24.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="94.0" layoutY="262.0" text="Tu salud, tu economía y tu familia">
-                     <font>
-                        <Font name="Century Gothic" size="18.0" />
-                     </font>
-                  </Label>
-               </children>
-            </Pane>
-         </children>
-      </Pane>
-   </children>
-</HBox>
+                <PasswordField fx:id="textPass" layoutX="138.0" layoutY="262.0" onAction="#eventAction" styleClass="input-field" stylesheets="@login.css" />
+                <Label fx:id="lblMensaje" layoutX="138.0" layoutY="354.0" prefHeight="17.0" prefWidth="220.0" style="-fx-font-size: 12px;" textFill="red" />
+                <Button fx:id="btnSign" defaultButton="true" layoutX="138.0" layoutY="383.0" mnemonicParsing="false" onAction="#eventAction" styleClass="login-button" stylesheets="@login.css" text="Login" />
+                <Hyperlink layoutX="219.0" layoutY="320.0" onAction="#abrirRecovery" text="¿Has olvidado tu contraseaña?" textFill="#5c74d1" />
+                <ImageView fitHeight="510.0" fitWidth="582.0" layoutX="571.0" layoutY="22.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../../../img/Farmacia-La-Flecha.png" />
+                    </image>
+                </ImageView>
+            </children>
+        </Pane>
+    </children>
+</Pane>

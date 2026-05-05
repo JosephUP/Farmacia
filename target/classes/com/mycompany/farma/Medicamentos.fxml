@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox fx:id="root" prefHeight="786.0" prefWidth="1519.0" styleClass="root" stylesheets="@medicamentos.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.farma.MedicamentosController">
+    <children>
+        <VBox prefHeight="786.0" prefWidth="250.0">
+            <children>
+                <AnchorPane fx:id="side_anchor" prefHeight="786.0" prefWidth="213.0" style="-fx-border-radius: 20px;" styleClass="side_anchor" stylesheets="@main.css">
+                    <children>
+                        <Pane fx:id="panel" layoutX="20.0" layoutY="22.0" prefHeight="90.0" prefWidth="214.0" style="-fx-border-radius: 20px;" styleClass="panel" stylesheets="@main.css">
+                            <children>
+                                <Pane fx:id="small_pane" layoutX="14.0" layoutY="4.0" prefHeight="82.0" prefWidth="50.0" style="-fx-border-radius: 20px; -fx-background-color: linear-gradient(to bottom, #F0F4F8, #A8D4F0, #BDE0F8);; -fx-border-color: BDE0F8;" styleClass="small_pane" stylesheets="@main.css">
+                                    <children>
+                                        <ImageView fitHeight="74.0" fitWidth="58.0" layoutX="-3.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../../img/bolsita.png" />
+                                            </image>
+                                        </ImageView>
+                                    </children>
+                                </Pane>
+                                <Label layoutX="78.0" layoutY="12.0" prefHeight="66.0" prefWidth="149.0" stylesheets="@login.css" text="FarmaCO" textFill="#2e2d2d">
+                                    <font>
+                                        <Font name="Century Gothic Bold" size="20.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </Pane>
+                        <Button alignment="CENTER" contentDisplay="CENTER" layoutX="61.0" layoutY="182.0" mnemonicParsing="false" onAction="#accion" prefHeight="42.0" prefWidth="131.0" styleClass="boton" stylesheets="@main.css" text="🏠   Dashboard" textFill="WHITE">
+                            <font>
+                                <Font name="Century Gothic Bold" size="13.0" />
+                            </font>
+                        </Button>
+                        <Button layoutX="69.0" layoutY="322.0" mnemonicParsing="false" onAction="#abrirPedidos" prefHeight="42.0" prefWidth="109.0" styleClass="boton" stylesheets="@main.css" text="📫  Pedidos" textFill="WHITE">
+                            <font>
+                                <Font name="Century Gothic Bold" size="14.0" />
+                            </font>
+                        </Button>
+                        <Button alignment="CENTER" contentDisplay="CENTER" layoutX="47.0" layoutY="248.0" mnemonicParsing="false" onAction="#abrirMedicamentos" prefHeight="42.0" prefWidth="159.0" style="-fx-background-color: #A8D4F0; -fx-border-color: #FFFFFF; -fx-text-fill: #FFFFFF;" styleClass="boton" stylesheets="@main.css" text="💊   Medicamentos" textFill="WHITE">
+                            <font>
+                                <Font name="Century Gothic Bold" size="14.0" />
+                            </font>
+                        </Button>
+                        <Button layoutX="65.0" layoutY="372.0" mnemonicParsing="false" onAction="#abrirSucursales" prefHeight="42.0" prefWidth="118.0" styleClass="boton" stylesheets="@main.css" text="⚕  Sucursales" textFill="WHITE">
+                            <font>
+                                <Font name="Century Gothic Bold" size="14.0" />
+                            </font>
+                        </Button>
+                        <Button layoutX="69.0" layoutY="425.0" mnemonicParsing="false" onAction="#abrirUsuarios" prefHeight="42.0" prefWidth="109.0" styleClass="boton" stylesheets="@main.css" text="👤 Usuarios" textFill="WHITE">
+                            <font>
+                                <Font name="Century Gothic Bold" size="14.0" />
+                            </font>
+                        </Button>
+                        <Button layoutX="57.0" layoutY="698.0" mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="42.0" prefWidth="140.0" styleClass="boton" stylesheets="@main.css" text="🔏  Cerrar Sesión" textFill="WHITE">
+                            <font>
+                                <Font name="Century Gothic Bold" size="14.0" />
+                            </font>
+                        </Button>
+                        <ImageView fitHeight="109.0" fitWidth="111.0" layoutX="70.0" layoutY="558.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../../../img/imagen-panda.png" />
+                            </image>
+                        </ImageView>
+                    </children>
+                </AnchorPane>
+            </children>
+        </VBox>
+        <Pane fx:id="contentPane" prefHeight="775.0" prefWidth="1270.0">
+            <children>
+                <Pane layoutY="14.0" prefHeight="74.0" prefWidth="1270.0">
+                    <children>
+                        <TextField fx:id="txtGlobalSearch" layoutX="413.0" layoutY="28.0" prefHeight="29.0" prefWidth="491.0" promptText="Buscar..." styleClass="text-buscar" stylesheets="@main.css">
+                            <font>
+                                <Font name="Century Gothic" size="13.0" />
+                            </font>
+                            <cursor>
+                      
+                            </cursor>
+                        </TextField>
+                        <Button layoutX="911.0" layoutY="20.0" mnemonicParsing="false" styleClass="buton" stylesheets="@main.css" text="🔎">
+                            <font>
+                                <Font size="24.0" />
+                            </font>
+                        </Button>
+                    </children>
+                </Pane>
+                <Label layoutX="95.0" layoutY="138.0" style="-fx-font-size: 25px; -fx-font-family: &quot;Tahoma&quot;; -fx-background-color: #;" text="Medicamentos" textFill="#07117e">
+                    <font>
+                        <Font name="Century Gothic Bold" size="33.0" />
+                    </font>
+                </Label>
+                <TableView fx:id="tablaM" layoutX="59.0" layoutY="264.0" prefHeight="369.0" prefWidth="1023.0">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="127.99996948242188" text="ID" />
+                        <TableColumn fx:id="colNombre" minWidth="0.0" prefWidth="436.8000183105469" text="Nombre" />
+                        <TableColumn fx:id="colTipo" minWidth="0.0" prefWidth="455.20001220703125" text="Tipo" />
+                    </columns>
+                </TableView>
+                <Label layoutX="101.0" layoutY="199.0" style="-fx-font-size: 15px; -fx-font-family: &quot;Tahoma&quot;;" text="Administra y registra medicamentos de forma rápida, precisa y organizada.">
+                    <font>
+                        <Font size="32.0" />
+                    </font>
+                </Label>
+                <ImageView fitHeight="90.0" fitWidth="95.0" layoutX="272.0" layoutY="102.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../../../img/medicamentos.png" />
+                    </image>
+                </ImageView>
+                <Button layoutX="648.0" layoutY="671.0" mnemonicParsing="false" onAction="#agregarMedicamento" prefHeight="38.0" prefWidth="131.0" styleClass="btn-agregar" stylesheets="@medicamentos.css" text="Agregar" />
+                <Button layoutX="818.0" layoutY="671.0" mnemonicParsing="false" onAction="#editarMedicamento" prefHeight="38.0" prefWidth="125.0" styleClass="btn-editar" stylesheets="@medicamentos.css" text="Editar" />
+                <Button layoutX="984.0" layoutY="671.0" mnemonicParsing="false" onAction="#eliminarMedicamento" prefHeight="38.0" prefWidth="118.0" styleClass="btn-eliminar" stylesheets="@medicamentos.css" text="Eliminar" />
+                <TextField fx:id="txtNombre" layoutX="62.0" layoutY="675.0" promptText="Nombre" styleClass="text-field-form" stylesheets="@medicamentos.css" />
+                <Button layoutX="501.0" layoutY="671.0" mnemonicParsing="false" onAction="#limpiarFormulario" prefHeight="38.0" prefWidth="110.0" styleClass="btn-limpiar" stylesheets="@medicamentos.css" text="Limpiar" />
+                <ComboBox fx:id="cmbTipo" layoutX="268.0" layoutY="678.0" prefHeight="32.0" prefWidth="182.0" styleClass="split-menu-button" stylesheets="@medicamentos.css" />
+            </children>
+        </Pane>
+    </children>
+</HBox>

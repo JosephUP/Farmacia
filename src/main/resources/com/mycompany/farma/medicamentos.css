@@ -1,0 +1,277 @@
+
+.root {
+    -fx-background-color: #D6ECFA;
+    -fx-font-family: "Century Gothic";
+}
+
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-background-radius: 18;
+    -fx-border-radius:     18;
+    -fx-border-color:      #A8D4F0;
+    -fx-border-width:      2;
+    -fx-effect: dropshadow(gaussian, rgba(77,150,255,0.12), 20, 0.15, 0, 4);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to right, #4D96FF, #60BAFA);
+    -fx-background-radius: 16 16 0 0;
+    -fx-border-radius:     16 16 0 0;
+}
+
+/* Cada celda de cabecera */
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color:     transparent;
+    -fx-size:             44;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill:    #FFFFFF;
+    -fx-font-family:  "Century Gothic Bold";
+    -fx-font-size:    13px;
+    -fx-alignment:    center-left;
+    -fx-padding:      0 0 0 10;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color:     transparent transparent #E8F4FD transparent;
+    -fx-border-width:     0 0 1 0;
+    -fx-table-cell-border-color: transparent;
+    -fx-cell-size: 42px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F4FAFF;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #DBEAFE;
+    -fx-cursor: hand;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: linear-gradient(to right, #EFF6FF, #DBEAFE);
+    -fx-border-color:     #4D96FF transparent #4D96FF transparent;
+    -fx-border-width:     1 0 1 4;
+}
+
+
+.table-cell {
+    -fx-text-fill:   #1A2340;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size:   13px;
+    -fx-padding:     0 0 0 10;
+    -fx-alignment:   center-left;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #4D96FF;
+}
+
+
+.table-view .corner {
+    -fx-background-color: linear-gradient(to right, #4D96FF, #60BAFA);
+}
+
+
+.table-view .placeholder .label {
+    -fx-text-fill:    #A8D4F0;
+    -fx-font-family:  "Century Gothic";
+    -fx-font-size:    14px;
+}
+
+
+.table-view .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+.table-view .scroll-bar:vertical .track {
+    -fx-background-color: #EFF6FF;
+    -fx-background-radius: 10;
+}
+.table-view .scroll-bar:vertical .thumb {
+    -fx-background-color: #4D96FF;
+    -fx-background-radius: 10;
+    -fx-opacity: 0.5;
+}
+.table-view .scroll-bar:vertical .thumb:hover {
+    -fx-opacity: 0.85;
+}
+.table-view .scroll-bar:horizontal {
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
+}
+
+
+.btn-agregar {
+    -fx-background-color: linear-gradient(to bottom right, #4D96FF, #2D7FEF);
+    -fx-text-fill:        #FFFFFF;
+    -fx-font-family:      "Century Gothic Bold";
+    -fx-font-size:        13px;
+    -fx-background-radius: 14;
+    -fx-border-radius:     14;
+    -fx-border-color:      transparent;
+    -fx-cursor:            hand;
+    -fx-padding:           10 22 10 22;
+    -fx-effect: dropshadow(gaussian, rgba(77,150,255,0.35), 12, 0.25, 0, 3);
+}
+.btn-agregar:hover {
+    -fx-background-color: linear-gradient(to bottom right, #60A5FA, #4D96FF);
+    -fx-effect: dropshadow(gaussian, rgba(77,150,255,0.50), 16, 0.30, 0, 4);
+    -fx-scale-x: 1.03; -fx-scale-y: 1.03;
+}
+.btn-agregar:pressed {
+    -fx-scale-x: 0.96; -fx-scale-y: 0.96;
+    -fx-effect: dropshadow(gaussian, rgba(77,150,255,0.20), 6, 0.15, 0, 1);
+}
+
+
+.btn-editar {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill:        #4D96FF;
+    -fx-font-family:      "Century Gothic Bold";
+    -fx-font-size:        13px;
+    -fx-background-radius: 14;
+    -fx-border-radius:     14;
+    -fx-border-color:      #4D96FF;
+    -fx-border-width:      2;
+    -fx-cursor:            hand;
+    -fx-padding:           9 20 9 20;
+}
+.btn-editar:hover {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color:     #2D7FEF;
+    -fx-scale-x: 1.03; -fx-scale-y: 1.03;
+}
+.btn-editar:pressed {
+    -fx-scale-x: 0.96; -fx-scale-y: 0.96;
+}
+
+
+.btn-eliminar {
+    -fx-background-color: linear-gradient(to bottom right, #FF6B6B, #EF2D2D);
+    -fx-text-fill:        #FFFFFF;
+    -fx-font-family:      "Century Gothic Bold";
+    -fx-font-size:        13px;
+    -fx-background-radius: 14;
+    -fx-border-radius:     14;
+    -fx-border-color:      transparent;
+    -fx-cursor:            hand;
+    -fx-padding:           10 22 10 22;
+    -fx-effect: dropshadow(gaussian, rgba(239,45,45,0.30), 12, 0.20, 0, 3);
+}
+.btn-eliminar:hover {
+    -fx-background-color: linear-gradient(to bottom right, #FF8787, #FF6B6B);
+    -fx-effect: dropshadow(gaussian, rgba(239,45,45,0.45), 16, 0.28, 0, 4);
+    -fx-scale-x: 1.03; -fx-scale-y: 1.03;
+}
+.btn-eliminar:pressed {
+    -fx-scale-x: 0.96; -fx-scale-y: 0.96;
+}
+
+
+.text-field-form {
+    -fx-background-color:  #FFFFFF;
+    -fx-border-color:      #A8D4F0;
+    -fx-border-width:      2;
+    -fx-border-radius:     12;
+    -fx-background-radius: 12;
+    -fx-prompt-text-fill:  #A8D4F0;
+    -fx-text-fill:         #1A2340;
+    -fx-font-family:       "Century Gothic";
+    -fx-font-size:         13px;
+    -fx-padding:           9 14 9 14;
+    -fx-effect: dropshadow(gaussian, rgba(77,150,255,0.07), 8, 0.1, 0, 2);
+}
+.text-field-form:focused {
+    -fx-border-color: #4D96FF;
+    -fx-effect: dropshadow(gaussian, rgba(77,150,255,0.22), 14, 0.2, 0, 2);
+}
+.text-field-form:hover {
+    -fx-border-color: #60A5FA;
+}
+
+
+
+.split-menu-button {
+    -fx-background-color: linear-gradient(to bottom right, #4D96FF, #2D7FEF);
+    -fx-text-fill:        #FFFFFF;
+    -fx-font-family:      "Century Gothic Bold";
+    -fx-font-size:        13px;
+    -fx-background-radius: 14;
+    -fx-border-radius:     14;
+    -fx-border-color:      transparent;
+    -fx-cursor:            hand;
+    -fx-effect: dropshadow(gaussian, rgba(77,150,255,0.35), 12, 0.25, 0, 3);
+}
+
+/* Parte izquierda (label) */
+.split-menu-button > .label {
+    -fx-text-fill:  #FFFFFF;
+    -fx-font-family: "Century Gothic Bold";
+    -fx-padding:    10 6 10 18;
+}
+
+/* Flecha / arrow-button */
+.split-menu-button > .arrow-button {
+    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-background-radius: 0 14 14 0;
+    -fx-border-radius:     0 14 14 0;
+    -fx-padding:           10 14 10 10;
+}
+.split-menu-button > .arrow-button > .arrow {
+    -fx-background-color: #FFFFFF;
+}
+
+.split-menu-button:hover {
+    -fx-background-color: linear-gradient(to bottom right, #60A5FA, #4D96FF);
+    -fx-effect: dropshadow(gaussian, rgba(77,150,255,0.50), 16, 0.30, 0, 4);
+}
+.split-menu-button:pressed,
+.split-menu-button:showing {
+    -fx-scale-x: 0.97; -fx-scale-y: 0.97;
+}
+
+/* Menú desplegable */
+.split-menu-button .context-menu {
+    -fx-background-color:  #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-radius:     12;
+    -fx-border-color:      #A8D4F0;
+    -fx-border-width:      2;
+    -fx-effect: dropshadow(gaussian, rgba(77,150,255,0.18), 18, 0.2, 0, 6);
+    -fx-padding:           6 0 6 0;
+}
+.split-menu-button .menu-item {
+    -fx-background-color: transparent;
+    -fx-padding:          9 20 9 20;
+}
+.split-menu-button .menu-item .label {
+    -fx-text-fill:    #1A2340;
+    -fx-font-family:  "Century Gothic";
+    -fx-font-size:    13px;
+}
+.split-menu-button .menu-item:hover {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color:     transparent transparent transparent #4D96FF;
+    -fx-border-width:     0 0 0 3;
+}
+.split-menu-button .menu-item:hover .label {
+    -fx-text-fill: #4D96FF;
+}
+
+.btn-limpiar {
+    -fx-background-color: transparent;
+    -fx-text-fill: #888888;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+.btn-limpiar:hover {
+    -fx-background-color: #eeeeee;
+}

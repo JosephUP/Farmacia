@@ -9,6 +9,7 @@ import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,6 +20,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
@@ -32,6 +34,8 @@ public class LoginController implements Initializable {
     private PasswordField textPass;
     @FXML
     private Button btnSign;
+    @FXML
+    private Label lblMensaje;
 
     private final Clases.CConexion objetoConexion = new Clases.CConexion();
 
@@ -42,7 +46,6 @@ public class LoginController implements Initializable {
         scene.setRoot(root);
     }
 
-   
     @FXML
     private void eventKey(KeyEvent event) {
         if (event.getCharacter() != null && event.getCharacter().equals(" ")) {
@@ -50,36 +53,49 @@ public class LoginController implements Initializable {
         }
     }
 
-    
     @FXML
     private void eventAction(ActionEvent event) {
-        if (event.getSource().equals(btnSign)) {
 
-            if (textUser.getText().isEmpty() || textPass.getText().isEmpty()) {
-                showAlert(Alert.AlertType.ERROR, "Error", "Debes llenar todos los campos.");
-                return;
-            }
+        lblMensaje.setText("");
 
-            validarLogin();
+        if (textUser.getText().isEmpty() || textPass.getText().isEmpty()) {
+            lblMensaje.setStyle("-fx-text-fill: red;");
+            lblMensaje.setText("Debes llenar todos los campos.");
+            return;
         }
+
+        validarLogin();
     }
 
-   
     private void validarLogin() {
         String user = textUser.getText();
         String pass = textPass.getText();
 
-        String sql = "SELECT * FROM usuarios WHERE nombre = ? AND contra = ?";
+        String sql = "SELECT * FROM usuarios WHERE usuario = ? AND contra = ?";
 
-        try (Connection con = objetoConexion.estableConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = objetoConexion.estableConexion();
+        System.out.println(con);
+
+        // ✅ VALIDACIÓN AQUÍ
+        if (con == null) {
+            lblMensaje.setStyle("-fx-text-fill: red;");
+            lblMensaje.setText("Error de conexión.");
+            return;
+        }
+
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, user);
-            ps.setString(2, pass);
+            String hash = Integer.toHexString(pass.hashCode());
+            ps.setString(2, hash);
 
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                showAlert(Alert.AlertType.INFORMATION, "Mensaje", "Inicio de sesión exitoso.");
+
+                // ✅ GUARDAR SESIÓN
+                Session.userId = rs.getInt("id");
+                Session.username = rs.getString("usuario");
 
                 abrirVentanaPrincipal();
 
@@ -87,7 +103,9 @@ public class LoginController implements Initializable {
                 stage.close();
 
             } else {
-                showAlert(Alert.AlertType.ERROR, "Error", "Usuario o contraseña incorrectos.");
+                textPass.getStyleClass().add("input-error");
+                lblMensaje.setStyle("-fx-text-fill: red;");
+                lblMensaje.setText("Usuario o contraseña incorrectos.");
             }
 
         } catch (Exception e) {
@@ -95,7 +113,6 @@ public class LoginController implements Initializable {
         }
     }
 
-   
     private void abrirVentanaPrincipal() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mycompany/farma/Main.fxml"));
@@ -139,4 +156,5 @@ public class LoginController implements Initializable {
             System.out.println(" Error en la conexión: " + e.getMessage());
         }
     }
+
 }

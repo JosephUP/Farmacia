@@ -23,11 +23,19 @@ public class CConexion {
 
     public Connection estableConexion() {
         try {
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            String cadena = "jdbc:mysql://" + ip + ":" + puerto + "/" + bd
+                    + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+
             conectar = DriverManager.getConnection(cadena, usuario, contrasenia);
             //showAlert("Mensaje","conectado");
-            
+
+            System.out.println("✅ Conexión exitosa");
+
         } catch (Exception e) {
+            System.out.println("❌ Error de conexión:");
+            e.printStackTrace();
             //showAlert("Mensaje","no conectado"+e.toString());
         }
         return conectar;
@@ -47,7 +55,6 @@ public class CConexion {
         try {
             if (conectar != null && !conectar.isClosed()) {
                 conectar.close();
-                showAlert("Mensaje", "Conexion Cerrada");
             }
         } catch (Exception e) {
             showAlert("Mensaje", "Error al cerrar" + e.toString());

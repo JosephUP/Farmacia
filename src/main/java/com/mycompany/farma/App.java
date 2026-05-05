@@ -14,7 +14,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("Login"), 640, 480);
-        stage.setTitle("Login - FarmaCO");
+        stage.setTitle("Login - AApolo");
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();
